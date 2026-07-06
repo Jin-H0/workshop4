@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <input type="text" id ="uname"
+        placeholder="กรุณาใส่ชื่อผู้ใช้">
+        <input type="email" id = "email" placeholder="ระบุ email address">
+        <input type="password" id = "password" placeholder="ใส่ รหัสผ่าน">
+        <p id = "show"></p>
+        <script>
+        const unameInput = document.getElementById("uname");
+        const showMess = document.getElementById("show");
+            unameInput.addEventListener("input",()=>{
+
+            showMess.textContent ="Welcome" + unameInput.value +"to NPRU";
+        });
+        const emailInput = document.getElementById("email");
+            emailInput.addEventListener("Input",() => {
+            if(emailInput.value.includes("@")){
+                showMess.textContent = "Correct Email";
+            }else{
+                showMess.textContent = "Email ต้องมีเครื่องหมาย@";
+            }
+        });
+        const passwordInput = document.getElementById("password");
+        passwordInput.addEventListener("Input",() => {
+            if(passwordInput.value.length < 8){
+                showMess.textContent = "รหัสผ่านต้อง 8 ตัวอักษรขึ้นไป";
+            }else{
+                showMess.textContent = "รหัสผ่านเป็นไปตามเกณฑ์ความยาว:"+passwordInput.value.length;
+                }
+        });
+
+
+        </script>
+    </body>
+</html>
